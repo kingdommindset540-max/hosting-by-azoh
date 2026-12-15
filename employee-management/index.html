@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StaffDesk - Employee Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside>
+    <h1>Staff<span>Desk</span></h1>
+    <p class="tag">Employee records</p>
+
+    <div class="side-box">
+      <small>Employees</small>
+      <strong id="count">0</strong>
+    </div>
+    <div class="side-box">
+      <small>Monthly payroll</small>
+      <strong id="payroll">0</strong>
+    </div>
+
+    <label for="deptFilter">Department</label>
+    <select id="deptFilter">
+      <option value="">All departments</option>
+    </select>
+  </aside>
+
+  <main>
+    <div class="top">
+      <h2>Team members</h2>
+      <input type="text" id="search" placeholder="Search name or role...">
+    </div>
+
+    <form id="empForm">
+      <h3 id="formTitle">Add employee</h3>
+      <div class="row">
+        <input type="text" id="name" placeholder="Full name" required>
+        <input type="text" id="role" placeholder="Job title" required>
+      </div>
+      <div class="row">
+        <select id="dept" required>
+          <option value="">Department...</option>
+          <option>Administration</option>
+          <option>Finance</option>
+          <option>IT</option>
+          <option>Sales</option>
+          <option>Human Resources</option>
+        </select>
+        <input type="number" id="salary" placeholder="Salary (FCFA)" min="0" required>
+        <input type="date" id="hired" required>
+      </div>
+      <div class="row">
+        <button type="submit" id="saveBtn">Save employee</button>
+        <button type="button" id="cancelEdit" class="ghost">Cancel</button>
+      </div>
+    </form>
+
+    <table>
+      <thead>
+        <tr><th>Name</th><th>Title</th><th>Department</th><th>Salary</th><th>Hired</th><th>Actions</th></tr>
+      </thead>
+      <tbody id="empTable"></tbody>
+    </table>
+    <p id="none">Nobody matches your search.</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
